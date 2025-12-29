@@ -1,0 +1,49 @@
+{
+  "project_info": {
+    "project_number": "915586192473",
+    "firebase_url": "https://whatsapp-clone-f10cd-default-rtdb.firebaseio.com",
+    "project_id": "whatsapp-clone-f10cd",
+    "storage_bucket": "whatsapp-clone-f10cd.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:915586192473:android:08bf06ad1be714ea850d48",
+        "android_client_info": {
+          "package_name": "com.example.admin"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB4OzB2wv-5ghFLX677v2I-7dvk--GV4b8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:915586192473:android:4176ff6eac215fae850d48",
+        "android_client_info": {
+          "package_name": "com.example.part_one"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB4OzB2wv-5ghFLX677v2I-7dvk--GV4b8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
