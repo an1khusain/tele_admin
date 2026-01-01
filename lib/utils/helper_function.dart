@@ -1,8 +1,8 @@
 import 'package:admin/models/image_model.dart';
 import 'package:flutter/material.dart';
 
-num priceAfterDiscount(num price, num discount) =>
-  price - (price * discount / 100);
+String priceAfterDiscount(num price, num discount) =>
+  (price - (price * discount / 100)).toStringAsFixed(2);
 
 List<Map<String, dynamic>> toImageMapList(List<ImageModel> imageModels) {
   return List.generate(imageModels.length, (index) => imageModels[index].toJson());

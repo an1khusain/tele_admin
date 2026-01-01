@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Telescope {
 
- String? get id; set id(String? value); String get model; set model(String value); Brand get brand; set brand(Brand value); String get type; set type(String value); String get dimension; set dimension(String value); String get focusType; set focusType(String value); String get mountType; set mountType(String value); num get weightInPound; set weightInPound(num value); num get lenDiameterInMM; set lenDiameterInMM(num value); num get price; set price(num value); num get discount; set discount(num value); num get stock; set stock(num value); num get avrRating; set avrRating(num value); ImageModel get thumbnail; set thumbnail(ImageModel value); List<ImageModel> get additionalImage; set additionalImage(List<ImageModel> value); String? get description; set description(String? value);
+ String? get id; set id(String? value); String get model; set model(String value); Brand get brand; set brand(Brand value); String get type; set type(String value); String get dimension; set dimension(String value); String get focusType; set focusType(String value); String get mountType; set mountType(String value);@NumConverter() num get weightInPound;@NumConverter() set weightInPound(num value);@NumConverter() num get lenDiameterInMM;@NumConverter() set lenDiameterInMM(num value);@NumConverter() num get price;@NumConverter() set price(num value);@NumConverter() num get discount;@NumConverter() set discount(num value);@NumConverter() num get stock;@NumConverter() set stock(num value);@NumConverter() num get avrRating;@NumConverter() set avrRating(num value); ImageModel get thumbnail; set thumbnail(ImageModel value); List<ImageModel> get additionalImage; set additionalImage(List<ImageModel> value); String? get description; set description(String? value);
 /// Create a copy of Telescope
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -41,7 +41,7 @@ abstract mixin class $TelescopeCopyWith<$Res>  {
   factory $TelescopeCopyWith(Telescope value, $Res Function(Telescope) _then) = _$TelescopeCopyWithImpl;
 @useResult
 $Res call({
- String? id, String model, Brand brand, String type, String dimension, String focusType, String mountType, num weightInPound, num lenDiameterInMM, num price, num discount, num stock, num avrRating, ImageModel thumbnail, List<ImageModel> additionalImage, String? description
+ String? id, String model, Brand brand, String type, String dimension, String focusType, String mountType,@NumConverter() num weightInPound,@NumConverter() num lenDiameterInMM,@NumConverter() num price,@NumConverter() num discount,@NumConverter() num stock,@NumConverter() num avrRating, ImageModel thumbnail, List<ImageModel> additionalImage, String? description
 });
 
 
@@ -179,7 +179,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? id,  String model,  Brand brand,  String type,  String dimension,  String focusType,  String mountType,  num weightInPound,  num lenDiameterInMM,  num price,  num discount,  num stock,  num avrRating,  ImageModel thumbnail,  List<ImageModel> additionalImage,  String? description)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? id,  String model,  Brand brand,  String type,  String dimension,  String focusType,  String mountType, @NumConverter()  num weightInPound, @NumConverter()  num lenDiameterInMM, @NumConverter()  num price, @NumConverter()  num discount, @NumConverter()  num stock, @NumConverter()  num avrRating,  ImageModel thumbnail,  List<ImageModel> additionalImage,  String? description)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Telescope() when $default != null:
 return $default(_that.id,_that.model,_that.brand,_that.type,_that.dimension,_that.focusType,_that.mountType,_that.weightInPound,_that.lenDiameterInMM,_that.price,_that.discount,_that.stock,_that.avrRating,_that.thumbnail,_that.additionalImage,_that.description);case _:
@@ -200,7 +200,7 @@ return $default(_that.id,_that.model,_that.brand,_that.type,_that.dimension,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? id,  String model,  Brand brand,  String type,  String dimension,  String focusType,  String mountType,  num weightInPound,  num lenDiameterInMM,  num price,  num discount,  num stock,  num avrRating,  ImageModel thumbnail,  List<ImageModel> additionalImage,  String? description)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? id,  String model,  Brand brand,  String type,  String dimension,  String focusType,  String mountType, @NumConverter()  num weightInPound, @NumConverter()  num lenDiameterInMM, @NumConverter()  num price, @NumConverter()  num discount, @NumConverter()  num stock, @NumConverter()  num avrRating,  ImageModel thumbnail,  List<ImageModel> additionalImage,  String? description)  $default,) {final _that = this;
 switch (_that) {
 case _Telescope():
 return $default(_that.id,_that.model,_that.brand,_that.type,_that.dimension,_that.focusType,_that.mountType,_that.weightInPound,_that.lenDiameterInMM,_that.price,_that.discount,_that.stock,_that.avrRating,_that.thumbnail,_that.additionalImage,_that.description);case _:
@@ -220,7 +220,7 @@ return $default(_that.id,_that.model,_that.brand,_that.type,_that.dimension,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? id,  String model,  Brand brand,  String type,  String dimension,  String focusType,  String mountType,  num weightInPound,  num lenDiameterInMM,  num price,  num discount,  num stock,  num avrRating,  ImageModel thumbnail,  List<ImageModel> additionalImage,  String? description)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? id,  String model,  Brand brand,  String type,  String dimension,  String focusType,  String mountType, @NumConverter()  num weightInPound, @NumConverter()  num lenDiameterInMM, @NumConverter()  num price, @NumConverter()  num discount, @NumConverter()  num stock, @NumConverter()  num avrRating,  ImageModel thumbnail,  List<ImageModel> additionalImage,  String? description)?  $default,) {final _that = this;
 switch (_that) {
 case _Telescope() when $default != null:
 return $default(_that.id,_that.model,_that.brand,_that.type,_that.dimension,_that.focusType,_that.mountType,_that.weightInPound,_that.lenDiameterInMM,_that.price,_that.discount,_that.stock,_that.avrRating,_that.thumbnail,_that.additionalImage,_that.description);case _:
@@ -235,7 +235,7 @@ return $default(_that.id,_that.model,_that.brand,_that.type,_that.dimension,_tha
 
 @JsonSerializable(explicitToJson: true)
 class _Telescope implements Telescope {
-   _Telescope({this.id, required this.model, required this.brand, required this.type, required this.dimension, required this.focusType, required this.mountType, required this.weightInPound, required this.lenDiameterInMM, required this.price, this.discount = 0, required this.stock, this.avrRating = 0.0, required this.thumbnail, required this.additionalImage, this.description});
+   _Telescope({this.id, required this.model, required this.brand, required this.type, required this.dimension, required this.focusType, required this.mountType, @NumConverter() required this.weightInPound, @NumConverter() required this.lenDiameterInMM, @NumConverter() required this.price, @NumConverter() this.discount = 0, @NumConverter() required this.stock, @NumConverter() this.avrRating = 0.0, required this.thumbnail, required this.additionalImage, this.description});
   factory _Telescope.fromJson(Map<String, dynamic> json) => _$TelescopeFromJson(json);
 
 @override  String? id;
@@ -245,12 +245,12 @@ class _Telescope implements Telescope {
 @override  String dimension;
 @override  String focusType;
 @override  String mountType;
-@override  num weightInPound;
-@override  num lenDiameterInMM;
-@override  num price;
-@override@JsonKey()  num discount;
-@override  num stock;
-@override@JsonKey()  num avrRating;
+@override@NumConverter()  num weightInPound;
+@override@NumConverter()  num lenDiameterInMM;
+@override@NumConverter()  num price;
+@override@JsonKey()@NumConverter()  num discount;
+@override@NumConverter()  num stock;
+@override@JsonKey()@NumConverter()  num avrRating;
 @override  ImageModel thumbnail;
 @override  List<ImageModel> additionalImage;
 @override  String? description;
@@ -281,7 +281,7 @@ abstract mixin class _$TelescopeCopyWith<$Res> implements $TelescopeCopyWith<$Re
   factory _$TelescopeCopyWith(_Telescope value, $Res Function(_Telescope) _then) = __$TelescopeCopyWithImpl;
 @override @useResult
 $Res call({
- String? id, String model, Brand brand, String type, String dimension, String focusType, String mountType, num weightInPound, num lenDiameterInMM, num price, num discount, num stock, num avrRating, ImageModel thumbnail, List<ImageModel> additionalImage, String? description
+ String? id, String model, Brand brand, String type, String dimension, String focusType, String mountType,@NumConverter() num weightInPound,@NumConverter() num lenDiameterInMM,@NumConverter() num price,@NumConverter() num discount,@NumConverter() num stock,@NumConverter() num avrRating, ImageModel thumbnail, List<ImageModel> additionalImage, String? description
 });
 
 

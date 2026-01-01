@@ -39,6 +39,7 @@ dependencies:
   firebase_storage:
   cloud_firestore:
   firebase_messaging:
+  firebase_app_check:
   get:
   intl:
   image_picker:

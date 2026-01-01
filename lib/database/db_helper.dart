@@ -24,9 +24,8 @@ class DbHelper {
     return _db.collection(_collectionBrand).snapshots();
   }
 
-  static Stream<QuerySnapshot<Map<String, dynamic>>> getAllTelescopes() {
-    return _db.collection(_collectionTelescope).snapshots();
-  }
+  static Stream<QuerySnapshot<Map<String, dynamic>>> getAllTelescopes() =>
+      _db.collection(_collectionTelescope).snapshots();
 
   static Future<void> addTelescope(Telescope telescope) async {
     final doc = _db.collection(_collectionTelescope).doc();

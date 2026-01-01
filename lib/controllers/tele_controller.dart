@@ -35,6 +35,11 @@ class TeleController extends GetxController {
     return DbHelper.addBrand(brand);
   }
 
+  Future<void> deleteImage(String id, ImageModel image) async {
+    final photoRef = FirebaseStorage.instance.ref().child('$telescopeDirectory${image.imageName}');
+    return await photoRef.delete();
+  }
+
   getAllBrand() {
     DbHelper.getAllBrands().listen((snapshot) {
       brandList = List.generate(
@@ -49,11 +54,12 @@ class TeleController extends GetxController {
     DbHelper.getAllTelescopes().listen((snapshot) {
       telescopeList = List.generate(
         snapshot.docs.length,
-        (index) => Telescope.fromJson(snapshot.docs[index].data()),
+            (index) => Telescope.fromJson(snapshot.docs[index].data()),
       );
       update();
     });
   }
+
 
   Future<ImageModel> uploadImage(String imagePath) async {
     final String imageName = 'image${DateTime.now().millisecondsSinceEpoch}';

@@ -57,7 +57,7 @@ class AddTelescopeController extends GetxController {
             weightInPound: num.parse(_weightController.text),
             lenDiameterInMM: num.parse(_lenDiameterController.text),
             price: num.parse(_priceController.text),
-            stock: 5,
+            stock: num.parse(_stockController.text),
             thumbnail: image,
             additionalImage: []);
         await _teleController.addTelescope(telescope);

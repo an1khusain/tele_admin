@@ -14,12 +14,18 @@ _Telescope _$TelescopeFromJson(Map<String, dynamic> json) => _Telescope(
   dimension: json['dimension'] as String,
   focusType: json['focusType'] as String,
   mountType: json['mountType'] as String,
-  weightInPound: json['weightInPound'] as num,
-  lenDiameterInMM: json['lenDiameterInMM'] as num,
-  price: json['price'] as num,
-  discount: json['discount'] as num? ?? 0,
-  stock: json['stock'] as num,
-  avrRating: json['avrRating'] as num? ?? 0.0,
+  weightInPound: const NumConverter().fromJson(json['weightInPound']),
+  lenDiameterInMM: const NumConverter().fromJson(json['lenDiameterInMM']),
+  price: const NumConverter().fromJson(json['price']),
+  discount:
+      json['discount'] == null
+          ? 0
+          : const NumConverter().fromJson(json['discount']),
+  stock: const NumConverter().fromJson(json['stock']),
+  avrRating:
+      json['avrRating'] == null
+          ? 0.0
+          : const NumConverter().fromJson(json['avrRating']),
   thumbnail: ImageModel.fromJson(json['thumbnail'] as Map<String, dynamic>),
   additionalImage:
       (json['additionalImage'] as List<dynamic>)
@@ -38,12 +44,12 @@ Map<String, dynamic> _$TelescopeToJson(
   'dimension': instance.dimension,
   'focusType': instance.focusType,
   'mountType': instance.mountType,
-  'weightInPound': instance.weightInPound,
-  'lenDiameterInMM': instance.lenDiameterInMM,
-  'price': instance.price,
-  'discount': instance.discount,
-  'stock': instance.stock,
-  'avrRating': instance.avrRating,
+  'weightInPound': const NumConverter().toJson(instance.weightInPound),
+  'lenDiameterInMM': const NumConverter().toJson(instance.lenDiameterInMM),
+  'price': const NumConverter().toJson(instance.price),
+  'discount': const NumConverter().toJson(instance.discount),
+  'stock': const NumConverter().toJson(instance.stock),
+  'avrRating': const NumConverter().toJson(instance.avrRating),
   'thumbnail': instance.thumbnail.toJson(),
   'additionalImage': instance.additionalImage.map((e) => e.toJson()).toList(),
   'description': instance.description,

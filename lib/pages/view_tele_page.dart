@@ -17,10 +17,11 @@ class _ViewTelePageState extends State<ViewTelePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('View Page')),
+      appBar: AppBar(title: Text("View Page")),
       body: GetBuilder<TeleController>(
-        builder:
-            (_) => ListView.builder(
+        builder: (_) => _teleController.telescopeList.isEmpty
+          ? Center(child: Text('No Telescope Found'))
+          : ListView.builder(
               itemCount: _teleController.telescopeList.length,
               itemBuilder: (ctx, index) {
                 final telescope = _teleController.telescopeList[index];
@@ -38,7 +39,10 @@ class _ViewTelePageState extends State<ViewTelePage> {
                           height: 100,
                           fit: BoxFit.cover,
                           imageUrl: telescope.thumbnail.downloadUrl,
-                          placeholder: (ctx, url) => const Center(child: CircularProgressIndicator()),
+                          placeholder:
+                              (ctx, url) => const Center(
+                                child: CircularProgressIndicator(),
+                              ),
                         ),
                         Expanded(
                           child: Padding(
@@ -46,12 +50,21 @@ class _ViewTelePageState extends State<ViewTelePage> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(telescope.brand.name, style: TextStyle(fontSize: 25),),
-                                Text(telescope.model, style: TextStyle(color: Colors.grey, overflow: TextOverflow.ellipsis),),
+                                Text(
+                                  telescope.brand.name,
+                                  style: TextStyle(fontSize: 25),
+                                ),
+                                Text(
+                                  telescope.model,
+                                  style: TextStyle(
+                                    color: Colors.grey,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
                               ],
                             ),
                           ),
-                        )
+                        ),
                       ],
                     ),
                   ),

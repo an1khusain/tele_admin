@@ -21,9 +21,9 @@ class BrandPage extends StatelessWidget {
         },
         child: Icon(Icons.add, color: Colors.black),
       ),
-      appBar: AppBar(title: Text('Brand Telescope'), centerTitle: true),
+      appBar: AppBar(title: Text('${_teleController.brandList.length}'), centerTitle: true),
       body: GetBuilder<TeleController>(
-        builder: (_teleController) => _teleController.brandList.isEmpty
+        builder: (_) => _teleController.brandList.isEmpty
             ? Center(child: Text('No Brand Found'))
             : ListView.builder(
           itemCount: _teleController.brandList.length,

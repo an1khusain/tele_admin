@@ -22,7 +22,7 @@ class LoginPage extends StatelessWidget {
               SizedBox(
                 height: 200,
                 child: Lottie.asset(
-                  'assets/animations/Login.json', // Your Lottie file path
+                  'assets/animations/login.json', // Your Lottie file path
                   fit: BoxFit.contain,
                   repeat: false,
                   animate: true,
