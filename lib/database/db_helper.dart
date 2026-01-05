@@ -36,4 +36,9 @@ class DbHelper {
   static updateTelescopeField(String id, Map<String, dynamic> map) {
     return _db.collection(_collectionTelescope).doc(id).update(map);
   }
+
+  static Future<void> deleteTelescope(Telescope telescope) async {
+    final doc = _db.collection(_collectionTelescope).doc(telescope.id);
+    return doc.delete();
+  }
 }

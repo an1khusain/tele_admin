@@ -13,9 +13,8 @@ import 'package:get/get_connect/http/src/utils/utils.dart';
 import 'package:image_picker/image_picker.dart';
 
 class ViewDetailsPage extends StatefulWidget {
-  final String id;
 
-  const ViewDetailsPage({super.key, required this.id});
+  const ViewDetailsPage({super.key});
 
   @override
   State<ViewDetailsPage> createState() => _ViewDetailsPageState();
@@ -24,10 +23,17 @@ class ViewDetailsPage extends StatefulWidget {
 class _ViewDetailsPageState extends State<ViewDetailsPage> {
   final TeleController _teleController = Get.find<TeleController>();
   late Telescope telescope;
+  late String id;
+
+  @override
+  void initState() {
+    id = Get.arguments;
+    super.initState();
+  }
 
   @override
   void didChangeDependencies() {
-    telescope = _teleController.findTelescopeById(widget.id);
+    telescope = _teleController.findTelescopeById(id);
     super.didChangeDependencies();
   }
 
@@ -92,7 +98,11 @@ class _ViewDetailsPageState extends State<ViewDetailsPage> {
                 ),
               ),
               ElevatedButton(
-                onPressed: () {},
+                onPressed: () {
+                  telescope.description == null ?
+                      Get.toNamed('/description-tele', arguments: telescope.id) :
+                      showDescriptionDialog();
+                },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.blue,
                   foregroundColor: Colors.white,
@@ -268,5 +278,23 @@ class _ViewDetailsPageState extends State<ViewDetailsPage> {
             ],
           ),
     );
+  }
+
+  showDescriptionDialog() {
+    showDialog(context: context, builder: (context) => AlertDialog(
+      title: Text(telescope.model),
+      content: SingleChildScrollView(
+        child: Text(telescope.description!),
+      ),
+      actions: [
+        TextButton(onPressed: () {
+          Navigator.pop(context);
+          Get.toNamed('/description-tele', arguments: telescope.id);
+        }, child: Text('Edit')),
+        TextButton(onPressed: () {
+          Navigator.pop(context);
+        }, child: Text('Cancel')),
+      ],
+    ));
   }
 }

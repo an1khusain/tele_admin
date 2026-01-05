@@ -40,6 +40,10 @@ class TeleController extends GetxController {
     return await photoRef.delete();
   }
 
+  Future<void> deleteTelescope(Telescope telescope) async {
+    return await DbHelper.deleteTelescope(telescope);
+  }
+
   getAllBrand() {
     DbHelper.getAllBrands().listen((snapshot) {
       brandList = List.generate(
